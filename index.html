@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Requerimiento</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #5b2d8b, #8e44ad);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+h2 {
+  text-align: center;
+  color: #5b2d8b;
+  margin-bottom: 15px;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #25D366;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  background: #1ebe5d;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Requerimiento</h2>
+
+  <input type="text" id="numero" placeholder="Número de celular del cliente">
+  <input type="text" id="ubicacion" placeholder="Ubicación (Isla / Calle)">
+
+  <select id="tipo">
+    <option value="">Tipo de caso</option>
+    <option>Consulta</option>
+    <option>Requerimiento</option>
+    <option>Reclamo</option>
+  </select>
+
+  <textarea id="descripcion" placeholder="Describe la consulta, requerimiento o reclamo"></textarea>
+
+  <input type="text" id="correo" placeholder="Correo asociado a la App Tuenti">
+  <input type="text" id="combo" placeholder="Combo más frecuente (últimos 3 meses)">
+  <input type="text" id="frecuente" placeholder="Número al que más llama">
+
+  <button onclick="enviarWhatsApp()">Enviar a WhatsApp</button>
+</div>
+
+<script>
+function enviarWhatsApp() {
+  const numero = document.getElementById("numero").value;
+  const ubicacion = document.getElementById("ubicacion").value;
+  const tipo = document.getElementById("tipo").value;
+  const descripcion = document.getElementById("descripcion").value;
+  const correo = document.getElementById("correo").value;
+  const combo = document.getElementById("combo").value;
+  const frecuente = document.getElementById("frecuente").value;
+
+  const mensaje = `
+REQUERIMIENTO
+
+Número del cliente: ${numero}
+Ubicación: ${ubicacion}
+Tipo de caso: ${tipo}
+Descripción: ${descripcion}
+
+DATOS DE SEGURIDAD:
+Correo App Tuenti: ${correo}
+Combo frecuente: ${combo}
+Número frecuente: ${frecuente}
+`;
+
+  const telefono = "593958699580";
+  const url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
